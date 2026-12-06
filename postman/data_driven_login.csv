@@ -1,0 +1,6 @@
+email,password,expectedStatus,caseName
+test@eshop.com,Test1234!,200,Valid standard user
+admin@eshop.com,Admin123!,200,Valid admin user
+nonexistent@eshop.com,Test1234!,401,Unregistered email
+testeshop.com,Test1234!,400,Invalid email format
+test@eshop.com,,400,Empty password
