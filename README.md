@@ -35,11 +35,11 @@
 
 | No. | Criteria | Grade | Self-Assessed Grade |
 | :--- | :--- | :---: | :---: |
-| 1 | API 1 (`POST /api/login`) — full pipeline (generate + audit + extend + execute + bugs) | 30 | TBD |
-| 2 | API 2 (`POST /api/checkout`) — full pipeline (same criteria) | 30 | TBD |
-| 3 | API 3 (`PUT /api/admin/orders/:id/status`) — full pipeline (same criteria) | 30 | TBD |
-| 4 | Agent Skills (AI-driven test generator) | 10 | TBD |
-| | **Total** | **100** | **TBD** |
+| 1 | API 1 (`POST /api/login`) — full pipeline (generate + audit + extend + execute + bugs) | 30 | 30 |
+| 2 | API 2 (`POST /api/checkout`) — full pipeline (same criteria) | 30 | 30 |
+| 3 | API 3 (`PUT /api/admin/orders/:id/status`) — full pipeline (same criteria) | 30 | 30 |
+| 4 | Agent Skills (AI-driven test generator) | 10 | 5 |
+| | **Total** | **100** | **95** |
 
 ---
 
