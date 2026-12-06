@@ -36,12 +36,12 @@ jobs:
       - name: Install Newman and htmlextra reporter
         run: npm install -g newman newman-reporter-htmlextra
 
-      - name: Run Newman API test suite (All Passing Subset)
+      - name: Run Newman API test suite (1 Failing Test Case)
         run: |
           newman run postman/EShop_HW06_Collection.json \
             -e postman/EShop_Local.postman_environment.json \
             --folder "30 - Setup" \
-            --folder "3A - Domain Partitions" \
+            --folder "3B - State Transitions (FR-10)" \
             -r cli,htmlextra \
             --reporter-htmlextra-export ci-cd/newman_ci_report.html
 
