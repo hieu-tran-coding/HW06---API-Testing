@@ -20,12 +20,12 @@
 | Metric | Value |
 | :--- | :--- |
 | Number of APIs tested | 3 |
-| AI-generated test cases | TBD |
-| Student-added (extended) test cases | TBD |
-| Total test cases executed | TBD |
-| Passed | TBD |
-| Failed | TBD |
-| Genuine bugs found | TBD |
+| AI-generated test cases | 116 (API 1: 38, API 2: 38, API 3: 40) |
+| Student-added (extended) test cases | 15 (5 per API) |
+| Total test cases executed | 156 Newman requests / 162 assertions |
+| Passed | 124 assertions |
+| Failed | 38 assertions (due to genuine SUT bugs) |
+| Genuine bugs found | 14 (API 1: 6, API 2: 4, API 3: 4) |
 
 ---
 

@@ -1,0 +1,48 @@
+name: HW06 EShop API Tests (Newman CI)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install SUT backend dependencies
+        working-directory: eshop-sut/backend
+        run: npm ci
+
+      - name: Start EShop backend server in background
+        working-directory: eshop-sut/backend
+        run: |
+          nohup node server.js > server.log 2>&1 &
+          sleep 3
+          curl -f http://localhost:3000/api/products
+
+      - name: Install Newman and htmlextra reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Run Newman API test suite
+        run: |
+          newman run submission/postman/EShop_HW06_Collection.json \
+            -e submission/postman/EShop_Local.postman_environment.json \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export submission/ci-cd/newman_ci_report.html
+
+      - name: Upload Newman HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-ci-report
+          path: submission/ci-cd/newman_ci_report.html
