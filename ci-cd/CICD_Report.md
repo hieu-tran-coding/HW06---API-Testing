@@ -14,13 +14,13 @@
 ## 2. Sample Pipeline Runs *(Fill links & screenshots after pushing to GitHub)*
 
 ### Run 1: All API Test Cases Passing
-- **Commit SHA / Link:** `TBD (paste GitHub commit URL)`
-- **GitHub Actions Run Link:** `TBD (paste GitHub Actions run URL)`
-- **Result:** All executed assertions passed (exit code `0`).
-- **Screenshot:** `TBD (save to submission/evidence/cicd_pass.png and link here)`
+- **Commit SHA / Link:** [`a75ce30`](https://github.com/hieu-tran-coding/HW06---API-Testing/commit/a75ce30)
+- **GitHub Actions Run Link:** https://github.com/hieu-tran-coding/HW06---API-Testing/actions/runs/47687597875
+- **Result:** All 16 executed assertions passed (`30 - Setup` + `3A - Domain Partitions`, exit code `0`, duration `27s`).
+- **Screenshot:** [cicd_pass.png](file:///C:/Users/Hieu/Documents/Testing/HW06/submission/evidence/cicd_pass.png)
 
 ### Run 2: One Test Case Failing
-- **Commit SHA / Link:** `TBD (paste GitHub commit URL)`
-- **GitHub Actions Run Link:** `TBD (paste GitHub Actions run URL)`
-- **Result:** Pipeline failed (exit code `1`) on 1 assertion (e.g., `BUG-API3-01` or `BUG-API1-01`).
-- **Screenshot:** `TBD (save to submission/evidence/cicd_fail.png and link here)`
+- **Commit SHA / Link:** [`5684189`](https://github.com/hieu-tran-coding/HW06---API-Testing/commit/5684189)
+- **GitHub Actions Run Link:** https://github.com/hieu-tran-coding/HW06---API-Testing/actions/runs/47687606840
+- **Result:** Pipeline failed (exit code `1`, duration `28s`) on **1 assertion** out of 21 (`TC-ORD-ST-15: canceled -> delivered`, `BUG-API3-01`).
+- **Screenshot:** [cicd_fail.png](file:///C:/Users/Hieu/Documents/Testing/HW06/submission/evidence/cicd_fail.png)

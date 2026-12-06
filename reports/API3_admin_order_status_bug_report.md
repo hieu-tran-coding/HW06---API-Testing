@@ -11,7 +11,7 @@
 ### BUG-API3-01: Terminal state `canceled` can transition to `delivered` (`FR-10`)
 - **Severity:** High (State Machine Violation / Business Logic)
 - **Detected By:** `TC-ORD-ST-15`
-- **GitHub Issue:** `TBD (add link & screenshot after filing)`
+- **GitHub Issue:** [#11](https://github.com/hieu-tran-coding/HW06---API-Testing/issues/11)
 - **Steps to Reproduce:**
   1. Create an order (`pending`) and transition it to `canceled` via `PUT /api/admin/orders/:id/status` (`{"status":"canceled"}`).
   2. Send `PUT /api/admin/orders/:id/status` with `{"status":"delivered"}`.
@@ -23,7 +23,7 @@
 ### BUG-API3-02: Missing admin role check — standard `user` JWT can update any order status (`SEC-03`, `FR-12`)
 - **Severity:** Critical (Security / Broken Access Control)
 - **Detected By:** `TC-ORD-SEC-03 & 04`
-- **GitHub Issue:** `TBD (add link & screenshot after filing)`
+- **GitHub Issue:** [#12](https://github.com/hieu-tran-coding/HW06---API-Testing/issues/12)
 - **Steps to Reproduce:**
   1. Login as standard user `test@eshop.com` (`role: "user"`).
   2. Send `PUT /api/admin/orders/:id/status` with `{"status":"confirmed"}` and `Authorization: Bearer <userToken>`.
@@ -35,7 +35,7 @@
 ### BUG-API3-03: Standard user can cancel an order already in `shipping` state (`FR-10`)
 - **Severity:** High (State Machine / Authorization Violation)
 - **Detected By:** `TC-ORD-EXT-03b` *(Human-Extended)*
-- **GitHub Issue:** `TBD (add link & screenshot after filing)`
+- **GitHub Issue:** [#13](https://github.com/hieu-tran-coding/HW06---API-Testing/issues/13)
 - **Steps to Reproduce:**
   1. Advance an order to `shipping` via `PUT /api/admin/orders/:id/status`.
   2. As the standard user owner, call `PUT /api/orders/:id/cancel`.
@@ -47,7 +47,7 @@
 ### BUG-API3-04: Malformed JSON body leaks Express HTML error page & `SyntaxError` stack trace (`SEC-05`)
 - **Severity:** Medium (Security / Information Disclosure)
 - **Detected By:** `TC-ORD-EXT-05` *(Human-Extended)*
-- **GitHub Issue:** `TBD (add link & screenshot after filing)`
+- **GitHub Issue:** [#14](https://github.com/hieu-tran-coding/HW06---API-Testing/issues/14)
 - **Steps to Reproduce:**
   1. Send `PUT /api/admin/orders/:id/status` with `Content-Type: application/json` and malformed body `{"status":"delivered",`.
 - **Expected:** `400 Bad Request` with a generic JSON error (`{"error": "..."}`) and no stack trace.

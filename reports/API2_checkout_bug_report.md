@@ -11,7 +11,7 @@
 ### BUG-API2-01: Client-supplied `total_amount` trusted blindly without server-side recalculation (`FR-08`)
 - **Severity:** Critical (Security / Business Logic Tampering)
 - **Detected By:** `TC-CHK-DP-09b`, `TC-CHK-DP-10b`, `TC-CHK-SEC-01b`, `TC-CHK-EXT-03b` *(Human-Extended)*
-- **GitHub Issue:** `TBD (add link & screenshot after filing)`
+- **GitHub Issue:** [#7](https://github.com/hieu-tran-coding/HW06---API-Testing/issues/7)
 - **Steps to Reproduce:**
   1. Login as `test@eshop.com` and add a `100,000` item to cart (`POST /api/cart`).
   2. Send `POST /api/checkout` with `{"total_amount": 1, "shipping_address": "123 Le Loi"}` (or `0`, `-50000`, `0.001`).
@@ -24,7 +24,7 @@
 ### BUG-API2-02: Cart is not cleared after checkout, and empty-cart checkout is allowed (`FR-08`)
 - **Severity:** High (Functional / State Transition)
 - **Detected By:** `TC-CHK-ST-01b`, `TC-CHK-ST-03`, `TC-CHK-ST-04`, `TC-CHK-EXT-01` *(Human-Extended)*
-- **GitHub Issue:** `TBD (add link & screenshot after filing)`
+- **GitHub Issue:** [#8](https://github.com/hieu-tran-coding/HW06---API-Testing/issues/8)
 - **Steps to Reproduce:**
   1. Populate cart via `POST /api/cart`, then call `POST /api/checkout`.
   2. Call `GET /api/cart`.
@@ -37,7 +37,7 @@
 ### BUG-API2-03: Missing `400 Bad Request` validation on `shipping_address` and empty body `{}`
 - **Severity:** Medium (Validation / Data Integrity)
 - **Detected By:** `TC-CHK-DP-05`, `TC-CHK-DP-06`, `TC-CHK-DP-07`, `TC-CHK-DP-13`, `TC-CHK-DP-14`
-- **GitHub Issue:** `TBD (add link & screenshot after filing)`
+- **GitHub Issue:** [#9](https://github.com/hieu-tran-coding/HW06---API-Testing/issues/9)
 - **Steps to Reproduce:**
   1. Send `POST /api/checkout` with `shipping_address: ""`, `"   "`, `null`, omitted `shipping_address`, or `{}`.
 - **Expected:** `400 Bad Request` validation error rejecting missing/blank shipping addresses.
@@ -48,7 +48,7 @@
 ### BUG-API2-04: Malformed JSON body leaks Express HTML error page & `SyntaxError` stack trace (`SEC-05`)
 - **Severity:** Medium (Security / Information Disclosure)
 - **Detected By:** `TC-CHK-EXT-05` *(Human-Extended)*
-- **GitHub Issue:** `TBD (add link & screenshot after filing)`
+- **GitHub Issue:** [#10](https://github.com/hieu-tran-coding/HW06---API-Testing/issues/10)
 - **Steps to Reproduce:**
   1. Send `POST /api/checkout` with `Content-Type: application/json` and malformed body `{"total_amount":100000,"shipping_address":"123`.
 - **Expected:** `400 Bad Request` with a generic JSON error (`{"error": "..."}`) and no stack trace.
