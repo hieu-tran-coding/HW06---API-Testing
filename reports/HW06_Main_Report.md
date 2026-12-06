@@ -2,7 +2,7 @@
 
 - **Student ID:** `23120044`
 - **SUT:** EShop (`http://localhost:3000`, Repository: `https://github.com/ttbhanh/eshop-sut`)
-- **Public GitHub Repository:** `TBD (add your GitHub repository URL)`
+- **Public GitHub Repository:** https://github.com/hieu-tran-coding/HW06---API-Testing
 - **Date:** 2026-12-06
 
 ---

@@ -2,7 +2,7 @@
 
 - **Student ID:** `23120044`
 - **SUT:** EShop (`https://github.com/ttbhanh/eshop-sut`)
-- **Public GitHub Repository:** `TBD (add link once pushed)`
+- **Public GitHub Repository:** https://github.com/hieu-tran-coding/HW06---API-Testing
 - **Agent Skill Demo Video (YouTube):** `Optional / TBD`
 
 ## Selected APIs
